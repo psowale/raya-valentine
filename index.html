@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Raya 💌</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #4a9d72;
+            text-align: center;
+            color: white;
+            cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym46.cur'), auto;
+        }
+
+        h1 { margin-top: 12%; font-size: 3em; }
+        p { font-size: 1.4em; width: 70%; margin: 10px auto; }
+
+        .buttons { margin-top: 60px; }
+
+        button {
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #yes {
+            padding: 22px 60px;
+            font-size: 1.8em;
+            background-color: white;
+            color: #4a9d72;
+            font-weight: bold;
+            margin-right: 20px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+            transition: transform 0.2s;
+        }
+
+        #yes:hover { transform: scale(1.1); }
+
+        #no, #no2 {
+            padding: 15px 35px;
+            font-size: 1.2em;
+            background-color: #8b0000;
+            color: white;
+            position: relative;
+        }
+
+        .side-emoji {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.75;
+            animation: bounce 5s infinite ease-in-out alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(85vh); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content { position: relative; z-index: 2; }
+
+        input {
+            padding: 12px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            border: none;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="content" id="content">
+    <h1>Raya… I have a very important question 💖</h1>
+    <p>Your smile is the melody to which my heart dances to…<br>so I was wondering…<br>will you be my valentine?</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="sureScreen()">YES 💕</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('no');
+    moveNo();
+
+    function getCenterPosition(btn) {
+        const zoneWidth = window.innerWidth * 0.5;
+        const zoneHeight = window.innerHeight * 0.5;
+        const startX = (window.innerWidth - zoneWidth) / 2;
+        const startY = (window.innerHeight - zoneHeight) / 2;
+        return {
+            x: startX + Math.random() * (zoneWidth - btn.offsetWidth),
+            y: startY + Math.random() * (zoneHeight - btn.offsetHeight)
+        };
+    }
+
+    function moveNo() {
+        noBtn.style.position = "absolute";
+        const pos = getCenterPosition(noBtn);
+        noBtn.style.left = pos.x + "px";
+        noBtn.style.top = pos.y + "px";
+    }
+
+    document.addEventListener('mousemove', function(e) {
+        const rect = noBtn.getBoundingClientRect();
+        const distance = Math.hypot(
+            e.clientX - (rect.left + rect.width / 2),
+            e.clientY - (rect.top + rect.height / 2)
+        );
+        if (distance < 130) moveNo();
+    });
+
+    // Side emojis
+    function createSideEmoji(side) {
+        const emoji = document.createElement('div');
+        emoji.classList.add('side-emoji');
+        emoji.innerText = Math.random() > 0.5 ? '💖' : '🐿️';
+        emoji.style.left = side === 'left' ? '10px' : 'calc(100% - 40px)';
+        emoji.style.top = Math.random() * 100 + 'vh';
+        document.body.appendChild(emoji);
+    }
+
+    setInterval(() => {
+        createSideEmoji('left');
+        createSideEmoji('right');
+    }, 900);
+
+    // Stage 2
+    function sureScreen() {
+        document.getElementById('content').innerHTML = `
+            <h1>🐵 Hmmmmm…</h1>
+            <p>Are you suuuure, Raya?</p>
+            <div class="buttons">
+                <button id="yes" onclick="mathScreen()">YES 💕</button>
+                <button id="no2">No</button>
+            </div>
+        `;
+        attachNoLogic('no2');
+    }
+
+    // Stage 3
+    function mathScreen() {
+        document.getElementById('content').innerHTML = `
+            <h1>One last thing 😌</h1>
+            <p>What is the sum of 29 and 38?</p>
+            <input id="answer" placeholder="Enter number">
+            <br><br>
+            <button onclick="checkAnswer()">Submit</button>
+        `;
+    }
+
+    function checkAnswer() {
+        const val = document.getElementById('answer').value;
+        if (val == "67") finalScreen();
+        else alert("Hmmmm try again cutie 😊");
+    }
+
+    // Final Screen
+    function finalScreen() {
+        document.getElementById('content').innerHTML = `
+            <h1>YIPPEEEEEEE I LOVE YOU RAYA!!! 💞</h1>
+            <p>
+                Get your groove on, my star girl ✨<br>
+                February 14. Be ready.
+            </p>
+            <p style="position:fixed;bottom:10px;width:100%;font-size:0.9em;opacity:0.8;">
+                she does love me :)
+            </p>
+        `;
+        startConfettiCannon();
+    }
+
+    function attachNoLogic(id) {
+        const btn = document.getElementById(id);
+        btn.style.position = "absolute";
+
+        document.addEventListener('mousemove', function(e) {
+            const rect = btn.getBoundingClientRect();
+            const distance = Math.hypot(
+                e.clientX - (rect.left + rect.width / 2),
+                e.clientY - (rect.top + rect.height / 2)
+            );
+            if (distance < 130) {
+                const pos = getCenterPosition(btn);
+                btn.style.left = pos.x + "px";
+                btn.style.top = pos.y + "px";
+            }
+        });
+    }
+
+    // Confetti cannon (behind text)
+    function startConfettiCannon() {
+        setInterval(() => {
+            for (let i = 0; i < 25; i++) createConfetti();
+        }, 150);
+    }
+
+    function createConfetti() {
+        const conf = document.createElement('div');
+        conf.classList.add('confetti');
+
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        conf.style.left = centerX + 'px';
+        conf.style.top = centerY + 'px';
+
+        const angle = Math.random() * 2 * Math.PI;
+        const velocity = Math.random() * 6 + 4;
+
+        let x = centerX;
+        let y = centerY;
+        let life = 0;
+
+        document.body.appendChild(conf);
+
+        function animate() {
+            x += Math.cos(angle) * velocity;
+            y += Math.sin(angle) * velocity + life * 0.3;
+
+            conf.style.left = x + 'px';
+            conf.style.top = y + 'px';
+
+            life++;
+            if (life < 80) requestAnimationFrame(animate);
+            else conf.remove();
+        }
+        animate();
+    }
+</script>
+
+</body>
+</html>
